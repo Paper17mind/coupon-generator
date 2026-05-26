@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kupon Qurban Profesional</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <div class="config-sidebar no-print">
+      <h2>⚙️ Editor Kupon</h2>
+      <p class="subtitle">
+        Ubah data di bawah ini, tampilan akan otomatis diperbarui. Data
+        tersimpan di browser Anda.
+      </p>
+
+      <details class="section-card accordion">
+        <summary class="section-title">
+          <span>📝 Info Umum</span>
+          <span class="accordion-icon"></span>
+        </summary>
+        <div class="accordion-content">
+          <div class="form-group">
+            <label>Judul Kupon</label>
+            <input
+              type="text"
+              id="cfg-kupon_title"
+              onchange="updateConfig('kupon_title', this.value)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Panitia</label>
+            <input
+              type="text"
+              id="cfg-panitia"
+              onchange="updateConfig('panitia', this.value)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Masjid / Lokasi</label>
+            <input
+              type="text"
+              id="cfg-masjid"
+              onchange="updateConfig('masjid', this.value)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Hari</label>
+            <input
+              type="text"
+              id="cfg-hari"
+              onchange="updateConfig('hari', this.value)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input
+              type="text"
+              id="cfg-tanggal"
+              onchange="updateConfig('tanggal', this.value)"
+            />
+          </div>
+        </div>
+      </details>
+
+      <details class="section-card accordion" open>
+        <summary class="section-title">
+          <span>🏷️ Detail Tambahan</span>
+          <span class="accordion-icon"></span>
+        </summary>
+        <div class="accordion-content">
+          <div class="form-group">
+            <label>Label Nomor</label>
+            <input
+              type="text"
+              id="cfg-label_nomor"
+              onchange="updateConfig('label_nomor', this.value)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Mulai Nomor</label>
+            <input
+              type="number"
+              id="cfg-mulai_nomor"
+              min="1"
+              onchange="updateConfig('mulai_nomor', parseInt(this.value) || 1)"
+            />
+          </div>
+          <div class="form-group">
+            <label>Jml Kupon</label>
+            <input
+              type="number"
+              id="cfg-jumlah_kupon"
+              min="1"
+              onchange="updateConfig('jumlah_kupon', parseInt(this.value) || 1)"
+            />
+          </div>
+
+          <!-- <div class="form-group">
+            <label>URL Logo (Opsional)</label>
+            <input
+              type="text"
+              id="cfg-logo_url"
+              placeholder="https://..."
+              onchange="updateConfig('logo_url', this.value)"
+            />
+          </div> -->
+        </div>
+      </details>
+
+      <details class="section-card accordion" open>
+        <summary class="section-title">
+          <span>🐄 Daftar Sapi</span>
+          <span class="accordion-icon"></span>
+        </summary>
+        <div class="accordion-content">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-end;
+              margin-bottom: 2px;
+            "
+          >
+            <p class="sapi-help">Pisahkan nama dengan koma (,)</p>
+            <button
+              class="btn btn-secondary"
+              style="padding: 6px 12px; font-size: 0.8rem"
+              onclick="addSapi()"
+            >
+              + Tambah Sapi
+            </button>
+          </div>
+          <div id="sapi-container" class="sapi-editor-container"></div>
+        </div>
+      </details>
+
+      <div
+        style="
+          margin-top: auto;
+          padding-top: 10px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 20px;
+        "
+      >
+        <button
+          class="btn btn-primary"
+          onclick="window.print()"
+          style="font-size: 1.05rem; padding: 14px"
+        >
+          🖨️ Cetak / Simpan PDF
+        </button>
+        <button
+          class="btn btn-secondary"
+          onclick="resetConfig()"
+          style="color: #ef4444; font-size: 0.85rem"
+        >
+          🔄 Reset Pengaturan ke Default
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-area" id="preview-area">
+      <!-- Kupon akan digenerate disini oleh JavaScript -->
+    </div>
+
+    <script src="./assets/script.js"></script>
+  </body>
+</html>
